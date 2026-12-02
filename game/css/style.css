@@ -1,0 +1,187 @@
+/* Seed Vault Revival — garden palette: deep soil browns, moss greens, vault brass. */
+:root {
+  --soil: #4a3220;
+  --soil-dark: #332216;
+  --moss: #6f9e4f;
+  --moss-light: #9ccb6f;
+  --leaf: #3f7a34;
+  --brass: #d9a441;
+  --brass-dark: #a8761f;
+  --cream: #f4ead3;
+  --paper: #fbf5e4;
+  --ink: #2e2113;
+  --ink-soft: #6b543a;
+  --panel: #fffaf0;
+  --panel-edge: #d9c49a;
+  --danger: #b23a2e;
+  --sky: #7fb3d5;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: linear-gradient(180deg, #2c4a2a 0%, #3c5f33 45%, #2a4426 100%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+#app { max-width: 1280px; margin: 0 auto; padding: 10px 12px 16px; }
+
+/* ---- top bar ---- */
+#topbar {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--panel); border: 2px solid var(--panel-edge);
+  border-radius: 12px; padding: 8px 14px;
+  box-shadow: 0 3px 0 rgba(0,0,0,.25);
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 250px; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--moss-light), var(--leaf) 60%, #2c5223);
+  border: 2px solid var(--brass); position: relative; flex: none;
+}
+.brand-mark::after {
+  content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 24px;
+  background: var(--brass); border-radius: 2px; transform: translateX(-50%);
+  box-shadow: -8px 6px 0 -1px var(--brass), 8px 6px 0 -1px var(--brass);
+}
+h1 { font-size: 21px; letter-spacing: 1px; color: var(--leaf); }
+.tagline { font-size: 11px; color: var(--ink-soft); }
+.wallet { display: flex; gap: 8px; }
+.pill {
+  background: #f0e3c2; border: 1px solid var(--panel-edge); border-radius: 999px;
+  padding: 5px 10px; font-size: 13px; white-space: nowrap;
+}
+.pill b { color: var(--brass-dark); }
+.calendar {
+  display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px;
+  background: #e9dcbc; border: 1px solid var(--panel-edge); border-radius: 8px; padding: 5px;
+  min-width: 250px;
+}
+.cal-cell {
+  width: 15px; height: 15px; border-radius: 3px; font-size: 8px; line-height: 15px;
+  text-align: center; color: rgba(0,0,0,.45); background: #f7efda;
+}
+.cal-cell.spring { background: #bfe3a1; }
+.cal-cell.summer { background: #ffe08a; }
+.cal-cell.autumn { background: #f2b06a; }
+.cal-cell.winter { background: #bcd8f0; }
+.cal-cell.today { outline: 2px solid var(--danger); outline-offset: 0; color: #000; font-weight: bold; }
+.cal-cell.past { opacity: .45; }
+.daybox { text-align: center; min-width: 74px; }
+#day-label { font-weight: bold; font-size: 15px; }
+#season-label { font-size: 12px; color: var(--leaf); font-weight: bold; }
+#weather-label { font-size: 12px; color: var(--ink-soft); }
+.top-actions { display: flex; gap: 6px; margin-left: auto; }
+
+/* ---- buttons ---- */
+.btn {
+  font: inherit; font-size: 13px; font-weight: bold; cursor: pointer;
+  background: var(--cream); color: var(--ink);
+  border: 2px solid var(--panel-edge); border-radius: 8px; padding: 7px 10px;
+}
+.btn:hover { background: #efe0b8; }
+.btn.primary { background: var(--brass); border-color: var(--brass-dark); color: #241a05; }
+.btn.primary:hover { background: #e8b655; }
+.btn.wide { width: 100%; margin-top: 8px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.active { background: var(--leaf); color: #fff; border-color: #2c5223; }
+
+/* ---- layout ---- */
+#layout { display: grid; grid-template-columns: 228px 1fr 296px; gap: 12px; margin-top: 12px; align-items: start; }
+.panel {
+  background: var(--panel); border: 2px solid var(--panel-edge); border-radius: 12px;
+  padding: 10px 12px; margin-bottom: 12px; box-shadow: 0 2px 0 rgba(0,0,0,.2);
+}
+.panel h2 { font-size: 15px; color: var(--leaf); margin-bottom: 8px; }
+.panel h2 .count { font-size: 11px; color: var(--ink-soft); font-weight: normal; }
+.hint { font-size: 12px; color: var(--ink-soft); line-height: 1.45; margin-top: 6px; }
+
+/* ---- tools ---- */
+#tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tool-btn {
+  font: inherit; font-size: 12px; cursor: pointer; text-align: left;
+  background: #f4ecd4; border: 2px solid var(--panel-edge); border-radius: 8px; padding: 7px 8px;
+}
+.tool-btn b { display: block; font-size: 13px; }
+.tool-btn small { color: var(--ink-soft); }
+.tool-btn.selected { background: #dcecc4; border-color: var(--leaf); box-shadow: 0 0 0 1px var(--leaf); }
+
+/* ---- inventories ---- */
+.seed-row, .harvest-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 7px; border-radius: 8px; cursor: pointer; border: 2px solid transparent;
+  font-size: 13px;
+}
+.seed-row:hover, .harvest-row:hover { background: #f4ecd4; }
+.seed-row.selected { background: #dcecc4; border-color: var(--leaf); }
+.seed-row .dot, .harvest-row .dot { width: 16px; height: 16px; border-radius: 50%; flex: none; border: 1px solid rgba(0,0,0,.3); }
+.seed-row .name, .harvest-row .name { flex: 1; }
+.seed-row .name small, .harvest-row .name small { display: block; color: var(--ink-soft); font-size: 11px; }
+.seed-row .qty, .harvest-row .qty { font-weight: bold; color: var(--brass-dark); }
+.seed-row.locked { opacity: .45; cursor: default; }
+.empty-note { font-size: 12px; color: var(--ink-soft); padding: 4px 2px; }
+
+/* ---- garden ---- */
+#garden-wrap {
+  background: var(--panel); border: 2px solid var(--panel-edge); border-radius: 12px;
+  padding: 10px 12px; box-shadow: 0 2px 0 rgba(0,0,0,.2);
+}
+#garden-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+#garden-title { font-size: 17px; color: var(--leaf); }
+#garden-sub { font-size: 12px; color: var(--ink-soft); }
+.badge {
+  font-size: 11px; font-weight: bold; background: #dcecc4; color: var(--leaf);
+  border: 1px solid var(--leaf); border-radius: 999px; padding: 4px 9px; white-space: nowrap;
+}
+#garden { display: block; width: 100%; height: auto; border-radius: 10px; cursor: crosshair; margin-top: 8px; }
+#garden-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font-size: 12px; color: var(--ink-soft); }
+#pest-alert { color: var(--danger); font-weight: bold; }
+.hidden { display: none !important; }
+
+/* ---- contracts & shop ---- */
+.contract {
+  border: 2px solid var(--panel-edge); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px;
+  background: #fdf8ea;
+}
+.contract.urgent { border-color: var(--danger); background: #fbe9e4; }
+.contract h3 { font-size: 13px; margin-bottom: 3px; }
+.contract p { font-size: 12px; color: var(--ink-soft); line-height: 1.4; }
+.contract .reward { font-size: 12px; font-weight: bold; color: var(--brass-dark); margin-top: 4px; }
+.contract .deadline { font-size: 11px; color: var(--danger); font-weight: bold; }
+.contract .progress { font-size: 12px; margin-top: 3px; }
+.contract .btn { margin-top: 6px; padding: 5px 9px; font-size: 12px; }
+.shop-item {
+  display: flex; align-items: center; gap: 8px; padding: 7px 4px;
+  border-bottom: 1px dashed var(--panel-edge); font-size: 13px;
+}
+.shop-item:last-child { border-bottom: none; }
+.shop-item .info { flex: 1; }
+.shop-item .info small { display: block; color: var(--ink-soft); font-size: 11px; }
+.shop-item .price { font-weight: bold; color: var(--brass-dark); white-space: nowrap; }
+.shop-item .btn { padding: 4px 8px; font-size: 12px; }
+.shop-item.owned .btn { visibility: hidden; }
+.shop-item.owned .price { color: var(--leaf); }
+
+/* ---- log ---- */
+#log { list-style: none; font-size: 12px; line-height: 1.5; max-height: 150px; overflow-y: auto; }
+#log li { padding: 2px 0; border-bottom: 1px dashed #eadfc2; color: var(--ink-soft); }
+#log li b { color: var(--ink); }
+
+/* ---- help overlay & toast ---- */
+#help-overlay {
+  position: fixed; inset: 0; background: rgba(20, 30, 15, .6);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.help-card {
+  background: var(--paper); border: 3px solid var(--brass); border-radius: 14px;
+  padding: 22px 26px; max-width: 520px; box-shadow: 0 10px 40px rgba(0,0,0,.5);
+}
+.help-card h2 { color: var(--leaf); margin-bottom: 10px; }
+.help-card ol { margin-left: 20px; font-size: 14px; line-height: 1.65; }
+.help-card .btn { margin-top: 14px; }
+#toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: var(--ink); color: var(--cream); padding: 10px 18px; border-radius: 999px;
+  font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 60;
+  box-shadow: 0 4px 16px rgba(0,0,0,.4);
+}
+#toast.show { opacity: 1; }

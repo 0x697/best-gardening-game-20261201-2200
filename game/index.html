@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed Vault Revival — a gardening game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>SEED VAULT REVIVAL</h1>
+        <p class="tagline">Keeper of the last seeds. Regrow the extinct. Fulfil the contracts.</p>
+      </div>
+    </div>
+    <div class="wallet">
+      <span class="pill" id="coins-pill" title="Vault coins">◈ <b id="coins">0</b> coins</span>
+      <span class="pill" id="seeds-pill" title="Seed packets in the vault">✦ <b id="seed-count">0</b> seeds</span>
+      <span class="pill" id="harvest-pill" title="Harvested produce">❀ <b id="harvest-count">0</b> harvest</span>
+    </div>
+    <div class="calendar" id="calendar" title="Vault cycle calendar: 4 seasons, 7 days each"></div>
+    <div class="daybox">
+      <div id="day-label">Day 1</div>
+      <div id="season-label">Spring</div>
+      <div id="weather-label">☀ Clear</div>
+    </div>
+    <div class="top-actions">
+      <button id="end-day" class="btn primary">☾ End Day</button>
+      <button id="mode-toggle" class="btn" title="Switch between contract campaign and free sandbox">Sandbox: Off</button>
+      <button id="mute-toggle" class="btn" title="Sound on/off">♪ Sound</button>
+      <button id="help-btn" class="btn" title="How to play">?</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <aside id="left-panel">
+      <section class="panel" id="tools-panel">
+        <h2>Tools</h2>
+        <div id="tools"></div>
+        <p class="hint" id="tool-hint">Watering can: click a bed to water it.</p>
+      </section>
+      <section class="panel" id="seeds-panel">
+        <h2>Seed Vault <span class="count" id="seed-panel-count"></span></h2>
+        <div id="seed-list"></div>
+      </section>
+      <section class="panel" id="harvest-panel">
+        <h2>Harvest Store <span class="count" id="harvest-panel-count"></span></h2>
+        <div id="harvest-list"></div>
+        <button id="sell-all" class="btn wide">Sell all harvest (+coins)</button>
+      </section>
+    </aside>
+
+    <section id="garden-wrap">
+      <div id="garden-head">
+        <div>
+          <h2 id="garden-title">The Vault Garden</h2>
+          <p id="garden-sub">Click a plot to plant the selected seed. Water daily, watch the seasons.</p>
+        </div>
+        <div id="greenhouse-badge" class="badge hidden">Greenhouse active — off-season penalty lifted</div>
+      </div>
+      <canvas id="garden" width="660" height="560"></canvas>
+      <div id="garden-foot">
+        <span id="plot-info">Hover a bed to inspect it.</span>
+        <span id="pest-alert"></span>
+      </div>
+    </section>
+
+    <aside id="right-panel">
+      <section class="panel" id="contracts-panel">
+        <h2>Restoration Contracts</h2>
+        <div id="contract-list"></div>
+        <p class="hint">Clients pay coins and rare seeds for extinct harvests by a deadline.</p>
+      </section>
+      <section class="panel" id="shop-panel">
+        <h2>Vault Workshop</h2>
+        <div id="shop-list"></div>
+      </section>
+      <section class="panel" id="log-panel">
+        <h2>Vault Log</h2>
+        <ul id="log"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <div id="help-overlay" class="hidden">
+    <div class="help-card">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Pick a seed</b> from the Seed Vault, then click an empty bed to plant it.</li>
+        <li><b>Water</b> with the watering can (or press <b>W</b>). Crops only grow in moist soil.</li>
+        <li><b>End Day</b> to advance growth. Rain waters for free; pests must be clicked away.</li>
+        <li><b>Harvest</b> ripe crops, then deliver them to <b>Restoration Contracts</b> before the deadline, or sell them for coins.</li>
+        <li>Seasons last 7 days. Crops love their season and sulk outside it — the greenhouse fixes that.</li>
+        <li>Plant two <b>compatible crops side by side</b> and a hybrid seed may appear in your vault.</li>
+        <li>Soil loses fertility with every harvest. Compost it, or plant cover crops to feed it back.</li>
+        <li><b>Sandbox mode</b> turns the season timer off for free experimenting.</li>
+      </ol>
+      <button id="help-close" class="btn primary">Start growing</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
